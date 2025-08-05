@@ -1,0 +1,51 @@
+description: "nrf52840 SBIDS configuration"
+
+compatible: "adafruit,feather-nrf52840-ids-stat-based"
+
+include: base.yaml
+
+properties:
+  training-time:
+    type: int
+    required: true
+    description: Durée d'apprentissage en secondes.
+
+  len-buf:
+    type: int
+    required: true
+    description: Taille du buffer d'historique de messages.
+
+  nb-slave:
+    type: int
+    required: true
+    description: Nombre d'esclaves surveillés sur le bus I2C.
+
+  log-array-size:
+    type: int
+    required: true
+    description: Taille du tableau de log pour le monitoring.
+
+  tolerance:
+    type: int
+    required: true
+    description: Tolérance d’écart par rapport à la moyenne.
+
+  threshold-msg-rate:
+    type: int
+    required: true
+    description: Seuil du taux de messages par minute considéré comme suspect.
+
+  threshold-prob:
+    type: int
+    required: true
+    description: Seuil de probabilité d’écart considéré comme une anomalie.
+
+  i2c-monitor:
+    type: phandle
+    required: false
+    description: Référence vers le contrôleur I2C à surveiller.
+
+  spi-monitor:
+    type: phandle
+    required: false
+    description: "Référence au périphérique SPI monitoré"

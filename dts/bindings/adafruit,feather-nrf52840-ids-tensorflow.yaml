@@ -1,0 +1,21 @@
+description: "nrf52840 AI IDS configuration"
+
+compatible: "adafruit,feather-nrf52840-ids-tensorflow"
+
+include: base.yaml
+
+properties:
+  tensor-arena-size:
+    type: int
+    required: true
+    description: Taille du tensor arena
+
+  i2c-monitor:
+    type: phandle
+    required: false
+    description: Référence vers le contrôleur I2C à surveiller.
+
+  spi-monitor:
+    type: phandle
+    required: false
+    description: "Référence au périphérique SPI monitoré"

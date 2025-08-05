@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Custom PicoSlave I²C device emulated on Raspberry Pi Pico.
+
+compatible: "pico,slave"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+    type: int
+    description: I²C address of the slave device

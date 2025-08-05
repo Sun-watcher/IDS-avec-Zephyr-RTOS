@@ -1,0 +1,17 @@
+source "Kconfig.zephyr"
+
+config IDS_I2C_BLOOM_API
+    bool "Utiliser l'API I2C avec IDS (bloom)"
+    default n
+
+config IDS_I2C_SB_API
+    bool "Utiliser l'API I2C avec IDS (statistic-based)"
+    default n
+
+config IDS_I2C_AI_API
+    bool "Utiliser l'API I2C avec IDS (IA)"
+    default n
+
+config IDS_SPI_API
+    bool "Utiliser l'API SPI avec IDS"
+    default n

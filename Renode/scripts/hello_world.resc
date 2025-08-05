@@ -1,0 +1,18 @@
+$ORIGIN?="D:/Utilisateur/Documents/ADL/Implem/app"
+
+using sysbus
+$name?="nrf52840"
+mach create $name
+
+machine LoadPlatformDescription $ORIGIN/../platforms/nrf52840.repl
+
+showAnalyzer uart0
+
+macro reset
+"""
+    sysbus LoadELF @https://zephyr-dashboard.renode.io/zephyr/70f55bccf8af2866331f6fd84e05c600f4457704/adafruit_feather_nrf52840_nrf52840/hello_world/hello_world.elf
+    cpu0 VectorTableOffset `sysbus GetSymbolAddress "_vector_table"`
+    cpu0 EnableZephyrMode
+"""
+
+runMacro $reset

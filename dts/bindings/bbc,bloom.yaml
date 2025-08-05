@@ -1,0 +1,20 @@
+description: "bbc_microbit_v2 bloom filter configuration"
+
+compatible: "bbc,bloom"
+
+properties:
+  filter-size:
+    type: int
+    required: true
+
+  hash-size:
+    type: int
+    required: true
+
+  i2c-monitor:
+    type: phandle
+    description: "Référence au périphérique I2C monitoré"
+
+  spi-monitor:
+    type: phandle
+    description: "Référence au périphérique SPI monitoré"

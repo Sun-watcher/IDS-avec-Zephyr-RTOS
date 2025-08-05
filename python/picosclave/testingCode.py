@@ -1,0 +1,10 @@
+from picoslave.picoslave import PicoSlave()
+
+picoslave = PicoSlave()
+picoslave.config(iface=0, slave_address=0x16)
+picoslave.write(iface=0, mem_addr=0x10, data=b'aabbccddeeff')
+res: bytes = picoslave.read(iface=0, mem_addr=0x10, size=6)
+print(' '.join(f'{b:02X}' for b in res))
+picoslave.clear(iface=0)
+picoslave.statistics(iface=0)
+picoslave.reset()
